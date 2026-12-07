@@ -1,11 +1,10 @@
-const CACHE_NAME = 'classsync-offline-v1';
+const CACHE_NAME = 'classsync-offline-v6';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json'
 ];
 
-// Cache all files immediately upon installation
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
@@ -13,7 +12,6 @@ self.addEventListener('install', (event) => {
   );
 });
 
-// Clean up any old caches when updated
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
@@ -27,7 +25,6 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Serve directly from local iPhone cache first (Offline-First)
 self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
